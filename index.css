@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+/* Tajer design tokens (same values as the platform). Store themes override --color-brand* at runtime. */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand: #5b43f5;
+  --color-brand-600: #4a33e0;
+  --color-brand-700: #3a26bd;
+  --color-brand-50: #f2f0ff;
+  --color-brand-100: #e5e0ff;
+  --color-brand-ink: #ffffff;
+  --color-accent: #0ea5a4;
+  --color-surface: #f5f6fb;
+  --color-card: #ffffff;
+  --color-card-2: #fafbff;
+  --color-ink: #0d1124;
+  --color-muted: #667085;
+  --color-line: #e7e9f2;
+  --shadow-soft: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .05);
+  --shadow-lift: 0 2px 4px -2px rgba(16, 24, 40, .06), 0 12px 24px -8px rgba(16, 24, 40, .12);
+  --shadow-glow: 0 10px 30px -12px color-mix(in srgb, var(--color-brand) 70%, transparent);
+  --animate-rise: rise .35s cubic-bezier(.2, .8, .2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+html { -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--font-sans); background: var(--color-surface); color: var(--color-ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-brand) 22%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+@utility btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition duration-150 select-none active:scale-[.98] disabled:pointer-events-none disabled:opacity-50; }
+@utility skeleton { background: linear-gradient(90deg, var(--color-line) 25%, color-mix(in srgb, var(--color-line) 40%, transparent) 50%, var(--color-line) 75%); background-size: 400% 100%; animation: var(--animate-shimmer); border-radius: .6rem; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-card; box-shadow: var(--shadow-soft); }
+  .btn-primary { @apply btn bg-brand text-brand-ink hover:bg-brand-600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), var(--shadow-glow); }
+  .btn-ghost { @apply btn border border-line bg-card text-ink hover:border-brand/30 hover:bg-card-2; box-shadow: var(--shadow-soft); }
+  .btn-soft { @apply btn bg-brand-50 text-brand hover:bg-brand-100; }
+  .btn-sm { @apply h-8 rounded-lg px-3 text-xs; }
+  .icon-btn { @apply inline-grid size-9 place-items-center rounded-xl text-muted transition hover:bg-brand-50 hover:text-brand; }
+  .input { @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm text-ink transition placeholder:text-muted/70 hover:border-slate-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/12; min-height: 2.75rem; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-ink; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-[13px] font-semibold text-muted transition hover:border-brand/40 hover:text-ink; }
+  .chip-on { @apply border-brand bg-brand-50 text-brand hover:text-brand; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand; }
+  .bg-mesh { background:
+      radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--color-brand) 22%, transparent) 0%, transparent 70%),
+      radial-gradient(45% 40% at 10% 15%, color-mix(in srgb, #a855f7 16%, transparent) 0%, transparent 70%),
+      radial-gradient(40% 40% at 50% 100%, color-mix(in srgb, var(--color-accent) 14%, transparent) 0%, transparent 70%); }
+}
+
+/* Two native range inputs stacked into one min/max slider: only the thumbs take the pointer. */
+.range-dual { position: relative; height: 1.5rem; }
+.range-dual input[type="range"] { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.range-dual input[type="range"]::-webkit-slider-runnable-track { height: 1.5rem; background: transparent; }
+.range-dual input[type="range"]::-moz-range-track { background: transparent; }
+.range-dual input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; margin-top: .25rem; width: 1rem; height: 1rem; border-radius: 9999px; background: #fff; border: 2px solid var(--color-brand); box-shadow: 0 2px 6px rgba(16, 24, 40, .18); cursor: grab; }
+.range-dual input[type="range"]::-moz-range-thumb { pointer-events: auto; width: .85rem; height: .85rem; border-radius: 9999px; background: #fff; border: 2px solid var(--color-brand); box-shadow: 0 2px 6px rgba(16, 24, 40, .18); cursor: grab; }
+.range-dual input[type="range"]:focus-visible { outline: none; }
+.range-dual input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 20%, transparent); }
